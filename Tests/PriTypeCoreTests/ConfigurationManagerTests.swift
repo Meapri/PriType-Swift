@@ -93,6 +93,29 @@ struct ConfigurationManagerTests {
         #expect(stored == "3")
     }
     
+    // MARK: - Startup Input Mode Tests
+
+    @Test("Start-in-English is off by default and persists to UserDefaults")
+    func startInEnglishModePersistence() {
+        let config = ConfigurationManager.shared
+        let key = "com.pritype.startInEnglishMode"
+        let original = UserDefaults.standard.object(forKey: key)
+        defer {
+            if let original { UserDefaults.standard.set(original, forKey: key) }
+            else { UserDefaults.standard.removeObject(forKey: key) }
+        }
+
+        UserDefaults.standard.removeObject(forKey: key)
+        #expect(!config.startInEnglishMode)
+
+        config.startInEnglishMode = true
+        #expect(config.startInEnglishMode)
+        #expect(UserDefaults.standard.bool(forKey: key))
+
+        config.startInEnglishMode = false
+        #expect(!config.startInEnglishMode)
+    }
+
     // MARK: - Toggle Key Tests (Legacy)
     
     @Test("Default toggle key is rightCommand")

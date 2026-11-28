@@ -38,6 +38,10 @@
 "keyBinding.capsLockBlockedMessage" = "Caps Lock is not a PriType custom key. Enable Caps Lock switching in macOS Input Source settings.";
 "keyBinding.capsLockOpenSettings" = "Open Input Source Settings";
 
+/* Startup Mode */
+"startupMode.startInEnglish" = "Start in English Mode";
+"startupMode.startInEnglishSubtitle" = "Starts in English mode the first time you type after logging in or restarting. Switching apps keeps the mode you last used.";
+
 /* About */
 "about.title" = "About";
 "about.description" = "Korean Input Method for macOS";

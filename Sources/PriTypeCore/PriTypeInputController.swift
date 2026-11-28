@@ -59,6 +59,10 @@ public class PriTypeInputController: IMKInputController, @unchecked Sendable {
     /// - Warning: Access from main thread only (guaranteed by IMK, not compiler-enforced)
     nonisolated(unsafe) public static weak var sharedController: PriTypeInputController?
 
+    /// Whether the startup input mode has already been considered in this process.
+    /// - Warning: Access from main thread only (guaranteed by IMK, not compiler-enforced)
+    nonisolated(unsafe) private static var didApplyStartupInputMode = false
+
     /// The live input session (client + context + adapter + dedup + focus-loss net).
     /// Kept across deactivateServer — async Hanja callbacks and a `handle()` arriving
     /// before the next activateServer still need the adapter/context — and replaced
@@ -214,6 +218,27 @@ public class PriTypeInputController: IMKInputController, @unchecked Sendable {
         DebugLogger.log("PriTypeInputController: selectInputMode -> \(modeID)")
     }
 
+    /// Apply the "start in English" preference once per process launch, on the
+    /// first activation that has a real client. With the preference OFF this is a
+    /// no-op, so the historical startup behavior is unchanged. Later activations
+    /// (app and field switches) keep whatever mode the user last chose.
+    ///
+    /// Called from `activateServer` after the ABC/US layout override, so only the
+    /// mode itself and macOS's selected input mode need updating — the same two
+    /// writes a custom-key toggle ends with. No composition exists yet at this point.
+    private func applyStartupInputModeIfNeeded(client: IMKTextInput) {
+        guard !Self.didApplyStartupInputMode else { return }
+        Self.didApplyStartupInputMode = true
+
+        guard ConfigurationManager.shared.startInEnglishMode, composer.inputMode != .english else {
+            return
+        }
+
+        DebugLogger.log("PriTypeInputController: applying startup input mode -> english")
+        composer.setInputMode(.english)
+        syncSelectedInputModeForMenuBar(client: client, mode: .english)
+    }
+
     // MARK: - IMK Lifecycle
 
     // 입력기가 활성화될 때 호출 - 새 세션 시작
@@ -224,7 +249,9 @@ public class PriTypeInputController: IMKInputController, @unchecked Sendable {
         super.activateServer(sender)
         // NOTE: Focus changes never reset `composer.inputMode`. The Korean/English
         // state is owned solely by the toggle path and the `setValue` ingress, so
-        // switching apps preserves whatever mode the user last chose.
+        // switching apps preserves whatever mode the user last chose. The only
+        // exception is the opt-in startup mode, applied once per process launch
+        // (`applyStartupInputModeIfNeeded`).
         if let client = sender as? IMKTextInput {
             syncRomanKeyboardLayout(for: client, force: true)
 
@@ -240,6 +267,7 @@ public class PriTypeInputController: IMKInputController, @unchecked Sendable {
             session = newSession
             newSession.armFocusLossFinalizer()
             DebugLogger.log("Activated for client: \(newSession.context.bundleId) (Lightweight Context)")
+            applyStartupInputModeIfNeeded(client: client)
         } else {
             // Fallback if sender is not IMKTextInput (rare). Keep the old session's
             // adapter alive for async Hanja callbacks, but stop trusting its context

@@ -343,6 +343,7 @@ public final class ConfigurationManager: ConfigurationProviding, @unchecked Send
         static let lastUpdateCheck = "com.pritype.lastUpdateCheck"
         static let autoUpdateCheck = "com.pritype.autoUpdateCheck"
         static let experimentalDirectInsertion = "com.pritype.experimentalDirectInsertion"
+        static let startInEnglishMode = "com.pritype.startInEnglishMode"
     }
 
     private enum SystemTextInputKeys {
@@ -393,6 +394,21 @@ public final class ConfigurationManager: ConfigurationProviding, @unchecked Send
 
     public var isToggleExcludedForFocusedApp: Bool {
         ToggleAppFocus.isExcluded(bundleIDs: toggleExcludedBundleIDs)
+    }
+
+    // MARK: - Startup Input Mode
+
+    /// Whether PriType starts in English mode after the input method launches
+    /// (for example after login or a restart).
+    ///
+    /// Default OFF, which keeps the historical behavior: the shared composer
+    /// starts in Korean and nothing is applied at startup. When ON, the first
+    /// activation with a real client switches to English once per process
+    /// launch. App and field switches never consult this value, so the mode the
+    /// user last chose is preserved for the rest of the session.
+    public var startInEnglishMode: Bool {
+        get { defaults.bool(forKey: Keys.startInEnglishMode) }
+        set { defaults.set(newValue, forKey: Keys.startInEnglishMode) }
     }
 
     // MARK: - Toggle Key (Legacy)

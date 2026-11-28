@@ -38,6 +38,10 @@
 "keyBinding.capsLockBlockedMessage" = "PriType 전환키로는 사용할 수 없습니다. macOS 입력 소스 설정에서 Caps Lock 전환을 켜 주세요.";
 "keyBinding.capsLockOpenSettings" = "입력 소스 설정 열기";
 
+/* Startup Mode */
+"startupMode.startInEnglish" = "영어 모드로 시작";
+"startupMode.startInEnglishSubtitle" = "로그인하거나 재시동한 뒤 처음 입력할 때 영어 모드로 시작합니다. 앱을 바꿔도 마지막으로 쓴 모드는 그대로 유지됩니다.";
+
 /* About */
 "about.title" = "정보";
 "about.description" = "macOS용 한글 입력기";

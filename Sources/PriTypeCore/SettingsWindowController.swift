@@ -99,6 +99,7 @@ struct SettingsView: View {
     @State private var toggleKeyBinding = ConfigurationManager.shared.toggleKeyBinding
     @State private var hanjaKeyBinding = ConfigurationManager.shared.hanjaKeyBinding
     @State private var autoUpdateCheckEnabled = ConfigurationManager.shared.autoUpdateCheckEnabled
+    @State private var startInEnglishMode = ConfigurationManager.shared.startInEnglishMode
     @State private var isAccessibilityGranted = false
     @State private var hasKeyConflict = false
     @State private var showKeyConflictRestored = false
@@ -231,6 +232,7 @@ struct SettingsView: View {
             toggleKeyBinding = ConfigurationManager.shared.toggleKeyBinding
             hanjaKeyBinding = ConfigurationManager.shared.hanjaKeyBinding
             autoUpdateCheckEnabled = ConfigurationManager.shared.autoUpdateCheckEnabled
+            startInEnglishMode = ConfigurationManager.shared.startInEnglishMode
             experimentalDirectInsertion = ConfigurationManager.shared.experimentalDirectInsertion
             refreshCapsLockSwitchState()
             checkAccessibility()
@@ -324,7 +326,21 @@ struct SettingsView: View {
                         .padding(.horizontal, 12)
                         .transition(.opacity.combined(with: .move(edge: .top)))
                     }
+
+                    Divider()
+                        .opacity(0.2)
+                        .padding(.horizontal, 12)
+
+                    SettingsToggleRow(
+                        title: L10n.startupMode.startInEnglish,
+                        subtitle: L10n.startupMode.startInEnglishSubtitle,
+                        icon: "textformat.abc",
+                        isOn: $startInEnglishMode
+                    )
                 }
+            }
+            .onChange(of: startInEnglishMode) { _, newValue in
+                ConfigurationManager.shared.startInEnglishMode = newValue
             }
             .onChange(of: toggleKeyBinding) { _, newValue in
                 if isRestoringKeyBinding {

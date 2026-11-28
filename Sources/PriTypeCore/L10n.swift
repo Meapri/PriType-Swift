@@ -84,6 +84,13 @@ public enum L10n {
         public static var capsLockOpenSettings: String { localized("keyBinding.capsLockOpenSettings") }
     }
     
+    // MARK: - Startup Mode
+
+    public enum startupMode {
+        public static var startInEnglish: String { localized("startupMode.startInEnglish") }
+        public static var startInEnglishSubtitle: String { localized("startupMode.startInEnglishSubtitle") }
+    }
+
     // MARK: - About
     
     public enum about {

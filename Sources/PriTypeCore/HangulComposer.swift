@@ -166,10 +166,12 @@ public class HangulComposer: @unchecked Sendable {
     /// change.
     /// - Important: `inputMode` is the single source of truth for the Korean/
     ///   English state. The only sanctioned writers are
-    ///   `PriTypeInputController.performPriTypeModeTransition` (custom toggle) and
+    ///   `PriTypeInputController.performPriTypeModeTransition` (custom toggle),
     ///   `PriTypeInputController.setValue(_:forTag:)` (macOS re-selecting the
-    ///   PriType source, which always lands back in `.korean`). No other path —
-    ///   including `activateServer` focus changes — may mutate the mode.
+    ///   PriType source, which always lands back in `.korean`) and
+    ///   `PriTypeInputController.applyStartupInputModeIfNeeded` (the opt-in
+    ///   "start in English" preference, applied once per process launch). No other
+    ///   path — including `activateServer` focus changes — may mutate the mode.
     public func setInputMode(_ mode: InputMode) {
         guard inputMode != mode else {
             return
