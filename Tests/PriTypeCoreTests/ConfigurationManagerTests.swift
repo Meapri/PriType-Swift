@@ -101,8 +101,11 @@ struct ConfigurationManagerTests {
         let key = "com.pritype.startInEnglishMode"
         let original = UserDefaults.standard.object(forKey: key)
         defer {
-            if let original { UserDefaults.standard.set(original, forKey: key) }
-            else { UserDefaults.standard.removeObject(forKey: key) }
+            if let original {
+                UserDefaults.standard.set(original, forKey: key)
+            } else {
+                UserDefaults.standard.removeObject(forKey: key)
+            }
         }
 
         UserDefaults.standard.removeObject(forKey: key)
